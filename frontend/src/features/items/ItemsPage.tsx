@@ -1,34 +1,22 @@
-import { Pencil, Plus, Trash2 } from 'lucide-react'
-import { useDispatch } from 'react-redux'
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useDispatch } from 'react-redux';
 
-import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { ItemFormDialog } from '@/features/items/ItemFormDialog'
-import {
-  useDeleteItemMutation,
-  useListItemsQuery,
-} from '@/store/api/itemsApi'
-import {
-  openCreateItemDialog,
-  openEditItemDialog,
-} from '@/store/slices/appSlice'
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ItemFormDialog } from '@/features/items/ItemFormDialog';
+import { useDeleteItemMutation, useListItemsQuery } from '@/store/api/itemsApi';
+import { openCreateItemDialog, openEditItemDialog } from '@/store/slices/appSlice';
 
 export function ItemsPage() {
-  const dispatch = useDispatch()
-  const { data: items = [], isLoading, isError } = useListItemsQuery()
-  const [deleteItem] = useDeleteItemMutation()
+  const dispatch = useDispatch();
+  const { data: items = [], isLoading, isError } = useListItemsQuery();
+  const [deleteItem] = useDeleteItemMutation();
 
   const handleDelete = async (id: string) => {
-    const confirmed = window.confirm('Delete this item?')
-    if (!confirmed) return
-    await deleteItem(id)
-  }
+    const confirmed = window.confirm('Delete this item?');
+    if (!confirmed) return;
+    await deleteItem(id);
+  };
 
   return (
     <div className="mx-auto flex min-h-screen max-w-4xl flex-col gap-6 p-6">
@@ -45,9 +33,7 @@ export function ItemsPage() {
         </Button>
       </header>
 
-      {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading items…</p>
-      ) : null}
+      {isLoading ? <p className="text-sm text-muted-foreground">Loading items…</p> : null}
       {isError ? (
         <p className="text-sm text-destructive">
           Failed to load items. Is the backend running on port 8001?
@@ -109,5 +95,5 @@ export function ItemsPage() {
 
       <ItemFormDialog />
     </div>
-  )
+  );
 }

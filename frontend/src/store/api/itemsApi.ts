@@ -1,7 +1,7 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-import { API_BASE_URL } from '@/lib/config'
-import type { Item, ItemCreateInput, ItemUpdateInput } from '@/types/item'
+import { API_BASE_URL } from '@/lib/config';
+import type { Item, ItemCreateInput, ItemUpdateInput } from '@/types/item';
 
 export const itemsApi = createApi({
   reducerPath: 'itemsApi',
@@ -52,11 +52,11 @@ export const itemsApi = createApi({
       ],
     }),
   }),
-})
+});
 
 export const {
   useListItemsQuery,
   useCreateItemMutation,
   useUpdateItemMutation,
   useDeleteItemMutation,
-} = itemsApi
+} = itemsApi;

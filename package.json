@@ -1,0 +1,30 @@
+{
+  "name": "f1-pitwall-fullstack",
+  "version": "1.0.0",
+  "description": "F1 PitWall Telemetry & Strategy - Fullstack client-server app",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/start-dev.js",
+    "start": "node scripts/start-dev.js",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "install:all": "npm install --prefix backend && npm install --prefix frontend && cd backend && uv sync",
+    "lint": "npm run lint --prefix frontend && npm run lint --prefix backend && node ./backend/node_modules/oxlint/bin/oxlint -c ./backend/.oxlintrc.json scripts",
+    "lint:fix": "npm run lint:fix --prefix frontend && npm run lint:fix --prefix backend && node ./backend/node_modules/oxlint/bin/oxlint --fix -c ./backend/.oxlintrc.json scripts",
+    "typecheck": "npm run typecheck --prefix frontend && npm run typecheck --prefix backend",
+    "format": "npm run format --prefix frontend && npm run format --prefix backend && node ./frontend/node_modules/prettier/bin/prettier.cjs --write \"scripts/**/*.js\" package.json .prettierrc.json",
+    "format:check": "npm run format:check --prefix frontend && npm run format:check --prefix backend && node ./frontend/node_modules/prettier/bin/prettier.cjs --check \"scripts/**/*.js\" package.json .prettierrc.json",
+    "check": "npm run lint && npm run typecheck && npm run format:check"
+  },
+  "keywords": [
+    "f1",
+    "pitwall",
+    "telemetry",
+    "strategy",
+    "react",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC"
+}

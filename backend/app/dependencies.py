@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Annotated
 
 from fastapi import Depends
 
@@ -14,6 +15,6 @@ def get_item_repository() -> ItemRepository:
 
 
 def get_item_service(
-    repository: ItemRepository = Depends(get_item_repository),
+    repository: Annotated[ItemRepository, Depends(get_item_repository)],
 ) -> ItemService:
     return ItemService(repository=repository)

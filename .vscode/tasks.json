@@ -4,7 +4,7 @@
     {
       "label": "Install backend dependencies",
       "type": "shell",
-      "command": "uv sync",
+      "command": "npm install && uv sync",
       "options": {
         "cwd": "${workspaceFolder}/backend"
       },
@@ -16,6 +16,24 @@
       "command": "npm install",
       "options": {
         "cwd": "${workspaceFolder}/frontend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check all (lint + typecheck + format)",
+      "type": "shell",
+      "command": "npm run check",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Format all",
+      "type": "shell",
+      "command": "npm run format",
+      "options": {
+        "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
     },

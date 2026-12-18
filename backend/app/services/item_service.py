@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.models.item import ItemCreate, ItemInDb, ItemResponse, ItemUpdate
 from app.repositories.item_repository import ItemRepository
@@ -33,7 +33,7 @@ class ItemService:
         data = existing.model_dump()
         updates = payload.model_dump(exclude_unset=True)
         data.update(updates)
-        data["updated_at"] = datetime.now(timezone.utc)
+        data["updated_at"] = datetime.now(UTC)
         updated = ItemInDb.model_validate(data)
 
         self._repository.update(updated)
